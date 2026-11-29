@@ -9,6 +9,8 @@ SoftNav swaps mast, left nav, and article — not the right-rail TOC — so orph
 This extension publishes `_/js/soft-nav-page-toc.js` and injects it after `ui/js/site.js` on each composed page.
 The script rebuilds the page TOC on load and on `soft-nav:loaded` / `doc-nav:loaded`.
 
+image::docs/images/soft-nav.png[SoftNav documentation page on the Facto stack demo,width=800]
+
 == Install
 
 [source,bash]
