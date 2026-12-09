@@ -1,6 +1,11 @@
 = Changelog
 :toclevels: 2
 
+== 0.1.10 — reserve empty ToC rail and lowercased injectscript support
+
+* **Preserve ToC aside on empty pages:** `page-toc-runtime.js` marks `aside.toc.sidebar` with `.is-empty` and `aria-hidden="true"` (clearing `.toc-menu`) instead of removing the element from the DOM, keeping the desktop layout rail aligned with pages that have a ToC.
+* **Playbook key parity:** `lib/extension.js` honors Antora's lowercased `config.injectscript` alongside `config.injectScript`, and `soft-nav-page-toc.js` listens to `UiBus` `nav:loaded`.
+
 == 0.1.9 — data-page-toc-root contract
 
 * TOC discovery uses `[data-page-toc-root]` / `[data-zone="body"]` as the section scan root; title `h1` from `[data-zone="header"]`. Published `soft-nav-page-toc.js` bundles `page-toc-runtime.js` + lifecycle hook; defers to `window.ValentusPageToc.rebuild` when Valentus `site-page-toc.js` is present. Helpers in `lib/page-toc-selectors.js`.

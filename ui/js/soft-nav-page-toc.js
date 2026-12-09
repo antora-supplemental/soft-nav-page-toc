@@ -38,6 +38,9 @@
       onSoftNavLoaded(e.detail || {})
     })
     document.addEventListener('doc-nav:loaded', rebuildPageToc)
+    if (window.UiBus && window.UiBus.events && typeof window.UiBus.events.on === 'function') {
+      window.UiBus.events.on('nav:loaded', rebuildPageToc)
+    }
   }
 
   bindLifecycle()

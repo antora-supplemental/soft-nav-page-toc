@@ -81,8 +81,20 @@
     return parseFloat(window.getComputedStyle(el)[prop])
   }
 
-  function removeAside (aside) {
-    if (aside && aside.parentNode) aside.parentNode.removeChild(aside)
+  function clearScrollSpy () {
+    if (scrollHandler) {
+      window.removeEventListener('scroll', scrollHandler)
+      scrollHandler = null
+    }
+  }
+
+  function markAsideEmpty (aside) {
+    clearScrollSpy()
+    if (!aside) return
+    aside.classList.add('is-empty')
+    aside.setAttribute('aria-hidden', 'true')
+    var menu = aside.querySelector('.toc-menu')
+    if (menu) menu.innerHTML = ''
   }
 
   function ensureAside (prior) {
@@ -101,8 +113,7 @@
 
   function rebuildPageToc () {
     if (document.querySelector('body.-toc')) {
-      var gone = document.querySelector('aside.toc.sidebar')
-      if (gone) removeAside(gone)
+      markAsideEmpty(document.querySelector('aside.toc.sidebar'))
       return
     }
 
@@ -116,16 +127,25 @@
     if (!aside) return
 
     var levels = parseInt(aside.dataset.levels || '2', 10)
-    if (levels < 0) return
+    if (levels < 0) {
+      markAsideEmpty(aside)
+      return
+    }
 
     var article = document.querySelector('article.doc')
-    if (!article) return
+    if (!article) {
+      markAsideEmpty(aside)
+      return
+    }
 
     var headings = collectHeadings(article, levels)
     if (!headings.length) {
-      removeAside(aside)
+      markAsideEmpty(aside)
       return
     }
+
+    aside.classList.remove('is-empty')
+    aside.removeAttribute('aria-hidden')
 
     var linkByHash = {}
     var list = headings.reduce(function (ul, heading) {
@@ -157,10 +177,7 @@
   }
 
   function bindScrollSpy (aside, menu, headings, linkByHash) {
-    if (scrollHandler) {
-      window.removeEventListener('scroll', scrollHandler)
-      scrollHandler = null
-    }
+    clearScrollSpy()
 
     var tocList = menu.querySelector('ul')
     if (!tocList) return
